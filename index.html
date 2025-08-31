@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lions Club of Mysore East | 317G | We Serve</title>
+    <meta name="description" content="Official website of the 51-year-old Lions Club of Mysore East (317G). Discover our projects like artificial limb distribution, dialysis center, and join our mission.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --blue: #0053dc; --yellow: #fde100; --dark-blue: #002b72;
+            --light-blue: #e6f0ff; --text-light: #f0f4f8; --text-dark: #121212;
+            --bg-light: #ffffff; --bg-dark: #121212; --card-dark: #1e1e1e;
+            --radius: 12px; --shadow: 0 10px 30px rgba(0, 83, 220, 0.1);
+        }
+        html.dark {
+            --light-blue: #1e1e1e; --text-dark: #f0f4f8; --bg-light: #121212;
+        }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: var(--bg-light); color: var(--text-dark); line-height: 1.7; transition: background 0.3s, color 0.3s; }
+        .container { width: min(1200px, 92vw); margin-inline: auto; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--blue); }
+        html.dark h1, html.dark h2, html.dark h3 { color: var(--yellow); }
+        section { padding: 4.5rem 0; overflow: hidden; }
+        .section-head { margin-bottom: 3rem; text-align: center; }
+        .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0; }
+        .section-head p { max-width: 650px; margin: 0.5rem auto 0; font-size: 1.1rem; opacity: 0.8; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; border: none; border-radius: 999px; padding: 0.8rem 1.6rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s ease; }
+        .btn.primary { background: var(--yellow); color: #1b1b1b; }
+        .btn.primary:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(253, 225, 0, 0.4); }
+        .btn.secondary { background: var(--blue); color: #ffffff; }
+        html.dark .btn.secondary { background: var(--yellow); color: #1b1b1b; }
+        /* Make Donate text high-contrast and yellow */
+        .donate-btn { background: var(--yellow) !important; color: #1b1b1b !important; text-shadow: 0 1px 0 rgba(255,255,255,0.4); font-weight: 700; }
+        
+        /* Header */
+        header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,.8); backdrop-filter: saturate(180%) blur(10px); box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+        html.dark header { background: rgba(18, 18, 18, 0.8); box-shadow: 0 1px 0 rgba(255,255,255,.1); }
+        nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+        .logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .logo-dark { display: none; }
+        html.dark .logo-light { display: none; }
+        html.dark .logo-dark { display: inline-block; }
+        .brand h1 { font-size: 1.2rem; margin: 0; }
+        .nav-controls { display: flex; align-items: center; gap: 1rem; }
+        .nav-controls .btn { padding: 0.5rem 1rem; }
+        #dark-mode-toggle, #language-switcher { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-dark); padding: 0.5rem; }
+
+        /* Hero */
+        .hero { height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; background: linear-gradient(rgba(0, 43, 114, 0.8), rgba(0, 43, 114, 0.8)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070') no-repeat center center/cover; }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5rem); color: white; }
+        .hero .subtitle { font-size: 1.5rem; color: var(--yellow); font-weight: 600; margin-top: -1rem; margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem; }
+
+        /* Stats Section */
+        #stats { background: var(--light-blue); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .stat-card { text-align: center; }
+        .stat-card .num { font-size: 3.5rem; font-weight: 700; color: var(--blue); }
+        html.dark .stat-card .num { color: var(--yellow); }
+        .stat-card .lbl { font-weight: 600; opacity: 0.8; }
+        
+        /* Projects Section */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .project-card { background: var(--light-blue); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+        .project-card img { width: 100%; height: 220px; object-fit: cover; }
+        .project-card .content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-card .tag { display: inline-block; background: var(--blue); color: var(--yellow); border-radius: 999px; padding: .25rem .8rem; font-size: .8rem; font-weight: 600; margin-bottom: 0.8rem; width: fit-content; }
+        .project-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .project-card p { font-size: 0.95rem; line-height: 1.6; }
+        .project-card .btn { margin-top: auto; }
+
+        /* Leaders Section */
+        #leaders { background: var(--light-blue); }
+        .leaders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .leader-card, .team-cta.leader-card { background: var(--bg-light); padding: 1.5rem; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .leader-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--yellow); margin-bottom: 1rem; }
+        .leader-card h4 { margin: 0.5rem 0 0.2rem; }
+        .leader-card .role { opacity: 0.7; font-size: 0.9rem; }
+        .leader-contact { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+        .leader-contact .btn { padding: 0.5rem 1rem; }
+        .team-cta { text-align: center; margin-top: 3rem; }
+
+        /* Perks Section */
+        .perks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .perks-grid > div { min-width: 0; } /* This is the fix to prevent text overflow */
+        .perk-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .perk-item .icon { font-size: 1.5rem; color: var(--blue); }
+        html.dark .perk-item .icon { color: var(--yellow); }
+
+        /* New Timeline Design */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 4px; background-color: rgba(0, 43, 114, 0.2); top: 0; bottom: 0; left: 50%; margin-left: -2px; z-index: 0; }
+        html.dark .timeline::after { background-color: rgba(253, 225, 0, 0.35); }
+        .timeline-container { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; }
+        .timeline-container.left { left: 0; }
+        .timeline-container.right { left: 50%; }
+        .timeline-container::after { content: ''; position: absolute; width: 16px; height: 16px; right: -8px; background-color: var(--bg-light); border: 4px solid var(--blue); top: 25px; border-radius: 50%; z-index: 2; }
+        html.dark .timeline-container::after { border-color: var(--yellow); background-color: var(--bg-dark); }
+        .timeline-container.right::after { left: -8px; right: auto; }
+        .timeline-content { padding: 1.5rem; background: var(--light-blue); position: relative; border-radius: var(--radius); z-index: 1; }
+        .timeline-content::before { content: ""; position: absolute; top: 28px; width: 0; height: 0; border: 10px solid transparent; }
+        html.dark .timeline-content { background-color: var(--card-dark); }
+        .timeline-container.left .timeline-content::before { right: -10px; border-left-color: var(--light-blue); }
+        .timeline-container.right .timeline-content::before { left: -10px; border-right-color: var(--light-blue); }
+        html.dark .timeline-container.left .timeline-content::before { border-left-color: var(--card-dark); }
+        html.dark .timeline-container.right .timeline-content::before { border-right-color: var(--card-dark); }
+        
+        /* Gallery */
+        #gallery { background: var(--light-blue); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .gallery-grid img { width: 100%; height: 280px; object-fit: cover; border-radius: var(--radius); cursor: pointer; transition: all 0.3s; }
+        .gallery-grid img:hover { transform: scale(1.05); box-shadow: var(--shadow); }
+        
+        /* Modal (for team & gallery) */
+        .modal { display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
+        .modal-content { background-color: var(--bg-light); padding: 2rem; border-radius: var(--radius); max-width: 800px; width: 90vw; max-height: 80vh; overflow-y: auto; }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            /* Tablet view */
+            .stats-grid, .leaders-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
+            .perks-grid { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-container.right { left: 0%; }
+            .timeline-container::after { left: 15px; }
+        }
+        
+        @media (max-width: 768px) {
+            /* General Mobile view */
+            .nav-links { display: none; } 
+            .hamburger { display: block; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .chat-window { width: calc(100vw - 40px); height: 70vh; }
+            
+            /* FORCING 2-COLUMN LAYOUTS ON MOBILE */
+            .stats-grid, .leaders-grid, .projects-grid, .grid-3 { 
+                grid-template-columns: 1fr 1fr; 
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            /* Small Mobile view */
+            nav { height: 64px; }
+            .logo { width: 40px; height: 40px; font-size: 1rem; }
+            .brand h1 { font-size: 1rem; }
+            .nav-controls { gap: 0.5rem; }
+            .nav-controls .btn { padding: 0.6rem 1rem; font-size: 0.9rem; }
+            #dark-mode-toggle, #language-switcher { font-size: 1.1rem; }
+            
+            .hero h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+            .hero .subtitle { font-size: 1.2rem; }
+
+            /* FIX FOR LEADER BUTTONS */
+            .leader-contact { 
+                flex-direction: row; /* Ensures buttons are side-by-side */
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            .leader-contact a { 
+                width: auto; /* Allows buttons to size to content */
+                flex-grow: 1; /* Makes buttons equal width */
+            }
+
+            /* FIX FOR LEADER BUTTON ICONS */
+            .btn.primary i {
+                color: #1b1b1b; /* Explicitly sets icon color to be visible */
+            }
+
+            /* Timeline fixes for small screens */
+            .timeline::after { left: 15px; }
+            .timeline-container { padding-left: 40px; }
+            .timeline-container::after { left: 0px; font-size: 1.2rem; top: 12px; }
+        }
+        
+        /* New Gallery Carousel */
+        .gallery-container { position: relative; display: flex; align-items: center; justify-content: center; height: 450px; overflow: hidden; }
+        .gallery-wrapper { position: absolute; display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        .gallery-slide { margin: 0 10px; transition: transform 0.5s, opacity 0.5s; }
+        .gallery-slide img { width: 100%; height: 350px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .gallery-slide { transform: scale(0.8); opacity: 0.4; }
+        .gallery-slide.active { transform: scale(1.1); opacity: 1; z-index: 2; }
+        .gallery-btn { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(255, 255, 255, 0.7); color: var(--blue); border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.5rem; cursor: pointer; z-index: 3; }
+        .gallery-btn.prev { left: 20px; } .gallery-btn.next { right: 20px; }
+        /* Gallery Mobile Carousel */
+        @media (max-width: 768px) {
+            .gallery-container { height: 300px; }
+            .gallery-wrapper { justify-content: flex-start; }
+            .gallery-slide { margin: 0; flex: 0 0 100%; }
+            .gallery-slide img { height: 280px; }
+            .gallery-slide, .gallery-slide.active { transform: scale(1); opacity: 1; }
+            .gallery-btn { display: none; } /* Hide buttons on mobile for swiping */
+        }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: var(--white); border: 1px solid #e2e8f0; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+        .contact-form, .contact-details { padding: 2rem; }
+        .contact-details { background: var(--muted); }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box; /* Important for padding */
+        }
+        .contact-details p { margin: 0.5rem 0; line-height: 1.8; }
+        .contact-details a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .contact-details a:hover { text-decoration: underline; }
+        .map-container { border-radius: 12px; overflow: hidden; margin-top: 1.5rem; }
+
+        /* Footer */
+        footer { background: var(--primary); color: #cbd5e1; padding: 2rem 0 1rem; text-align: center; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for this version */
+            .content-split { grid-template-columns: 1fr; }
+            .content-split img { order: -1; margin-bottom: 2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+        /* Fix perks image overflow */
+        #perks img { max-width: 100%; width: 100%; height: auto; display: block; }
+        .perks-grid { overflow: hidden; }
+        /* Stack Vision cards vertically */
+        #plans .projects-grid { grid-template-columns: 1fr; }
+        /* Improve hero paragraph wrapping */
+        .hero p { overflow-wrap: anywhere; word-break: break-word; }
+        /* Mobile refinements */
+        @media (max-width: 600px) {
+            nav { height: 60px; }
+            .logo { width: 36px; height: 36px; }
+            .brand h1 { font-size: 0.95rem; }
+            .nav-controls { gap: 0.4rem; }
+            .nav-controls .btn { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+            #language-switcher { font-size: 0.95rem; }
+            .hero h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+            .hero .subtitle { font-size: 1.05rem; }
+            .hero p { font-size: 1rem; padding: 0 16px; }
+            /* Ensure Meet Team card shape when odd */
+            .team-cta.leader-card { height: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="#">
+                    <img src="logo_light_mode.png" alt="Lions logo light" class="logo logo-light">
+                    <img src="logo_dark_mode.png" alt="Lions logo dark" class="logo logo-dark">
+                    <h1>Mysore East</h1>
+                </a>
+                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                    <select id="language-switcher" aria-label="Select Language">
+                        <option value="en">ENG</option>
+                        <option value="hi">HIN</option>
+                        <option value="kn">KAN</option>
+                    </select>
+                    <a href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" class="btn primary">Join Team</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 class="reveal">51 Years of Selfless Service.</h1>
+            <div class="subtitle reveal">Lions Club of Mysore East (317G)</div>
+            <p class="reveal">We are your neighbors, friends, and colleagues, united by a simple, powerful motto for over half a century: <b>We Serve.</b></p>
+            <a href="#projects" class="btn primary reveal">Explore Our Impact</a>
+        </section>
+
+        <section id="stats" class="reveal">
+            <div class="container">
+                <div class="section-head">
+                    <h2>A Global Movement with Local Roots</h2>
+                    <p>Lions Clubs International is the world's largest service organization. In India, we are a formidable force for good, and our club is a proud part of that legacy.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="num">1.4M+</div>
+                        <div class="lbl">Members Worldwide</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num">300K+</div>
+                        <div class="lbl">Members in India</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num">9000+</div>
+                        <div class="lbl">Clubs in India</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num">317G</div>
+                        <div class="lbl">Our Club in District 317</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="projects">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Signature Projects</h2>
+                    <p>These are the cornerstones of our service, running consistently to provide sustained support to the Mysuru community.</p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card reveal">
+                        <img src="artificial_limbs.jpg" alt="Artificial Limbs">
+                        <div class="content">
+                            <span class="tag">Permanent Project</span>
+                            <h3>Artificial Limb Distribution</h3>
+                            <p>Our flagship project restores mobility and dignity by providing high-quality artificial limbs, completely free of charge.</p>
+                            <button class="btn secondary donate-btn" data-project="Artificial Limb Project">Donate</button>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <img src="food_distribution.jpg" alt="Food Distribution">
+                        <div class="content">
+                            <span class="tag">Hunger Relief</span>
+                            <h3>Monthly Food Distribution</h3>
+                            <p>Every month, we ensure that the most vulnerable members of our community do not go hungry through systematic food drives.</p>
+                            <button class="btn secondary donate-btn" data-project="Monthly Food Drive">Donate</button>
+                        </div>
+                    </div>
+                    <div class="project-card reveal">
+                        <img src="dialysis_center.jpg" alt="Dialysis Center">
+                        <div class="content">
+                            <span class="tag">Healthcare</span>
+                            <h3>Subsidized Dialysis Center</h3>
+                            <p>Our center, equipped with 11 modern machines, provides life-saving dialysis treatment at a minimal cost to patients in need.</p>
+                            <button class="btn secondary donate-btn" data-project="Dialysis Center Support">Donate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="leaders" class="reveal">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Leadership</h2>
+                    <p>Meet the dedicated individuals guiding our club's mission for the current term.</p>
+                </div>
+                <div class="leaders-grid">
+                    <div class="leader-card">
+                        <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200" alt="President">
+                        <h4>Arun Kumar</h4><p class="role">President</p>
+                        <div class="leader-contact">
+                            <a href="tel:+919876543210" class="btn primary"><i class="fa-solid fa-phone"></i></a>
+                            <a href="https://wa.me/919876543210" target="_blank" class="btn primary"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                     <div class="leader-card">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200" alt="Secretary">
+                        <h4>Anjali Rao</h4><p class="role">Secretary</p>
+                         <div class="leader-contact">
+                            <a href="tel:+919876543211" class="btn primary"><i class="fa-solid fa-phone"></i></a>
+                            <a href="https://wa.me/919876543211" target="_blank" class="btn primary"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                     <div class="leader-card">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=200" alt="Treasurer">
+                        <h4>Rohan Mehta</h4><p class="role">Treasurer</p>
+                         <div class="leader-contact">
+                            <a href="tel:+919876543212" class="btn primary"><i class="fa-solid fa-phone"></i></a>
+                            <a href="https://wa.me/919876543212" target="_blank" class="btn primary"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-cta reveal" id="team-cta">
+                    <button id="meet-team-btn" class="btn secondary">Meet the Full Team</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="perks">
+            <div class="container perks-grid">
+                <div class="reveal">
+                    <h2>More Than Service, It's a Privilege.</h2>
+                    <p>Joining us means becoming a "Privileged Lion," part of a family that fosters personal growth, leadership, and lifelong connections.</p>
+                    <div class="perk-item">
+                        <div class="icon"><i class="fa-solid fa-globe"></i></div>
+                        <div><h4>Global Network</h4><p>Connect with 1.4 million members worldwide for unparalleled networking and fellowship.</p></div>
+                    </div>
+                     <div class="perk-item">
+                        <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div><h4>Leadership Growth</h4><p>Access world-class training to develop skills in project management, public speaking, and team building.</p></div>
+                    </div>
+                     <div class="perk-item">
+                        <div class="icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                        <div><h4>Tangible Impact</h4><p>Witness firsthand how your efforts translate into life-changing support for your local community.</p></div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?q=80&w=800" alt="A group of diverse volunteers" style="border-radius:var(--radius);">
+                </div>
+            </div>
+        </section>
+
+        <section id="footsteps" style="background: var(--light-blue);">
+            <div class="container">
+                <div class="section-head"><h2>Our Footsteps This Year</h2><p>A glimpse into our progress and activities month by month.</p></div>
+                <div class="timeline">
+                    <div class="timeline-container left reveal"><div class="timeline-content"><h3>August</h3><p>Mega blood donation drive in partnership with local colleges, collecting 150+ units.</p></div></div>
+                    <div class="timeline-container right reveal"><div class="timeline-content"><h3>September</h3><p>Annual Artificial Limb distribution camp, providing mobility to over 50 beneficiaries.</p></div></div>
+                    <div class="timeline-container left reveal"><div class="timeline-content"><h3>October</h3><p>Environmental drive with 1000+ saplings planted across Mysuru.</p></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="gallery" style="background: var(--light-blue);">
+             <div class="container">
+                <div class="section-head"><h2>Moments of Service</h2><p>A dynamic look at our club in action. Scroll or swipe to see more.</p></div>
+                <div class="gallery-container">
+                    <div class="gallery-wrapper">
+                        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1509098681029-b45e9c845022?q=80&w=800" alt="Healthcare outreach"></div>
+                        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800" alt="Education drive"></div>
+                        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=800" alt="Tree plantation"></div>
+                        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?q=80&w=800" alt="Community volunteers"></div>
+                        <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800" alt="Food distribution event"></div>
+                    </div>
+                    <button class="gallery-btn prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="gallery-btn next"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="plans" style="background: var(--light-blue);">
+            <div class="container">
+                <div class="section-head"><h2>Our Vision for Tomorrow</h2><p>We are constantly evolving to meet the needs of our community.</p></div>
+                <div class="projects-grid">
+                     <div class="project-card reveal">
+                        <div class="content"><h3><i class="fa-solid fa-seedling"></i> Environmental Stewardship</h3><p>Expanding our green initiatives by adopting and maintaining public parks in Mysuru.</p></div>
+                    </div>
+                     <div class="project-card reveal">
+                        <div class="content"><h3><i class="fa-solid fa-brain"></i> Mental Health & Wellbeing</h3><p>Launching awareness campaigns and free counseling sessions in partnership with mental health professionals.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Get in Touch</h2>
+                    <p>Whether you want to join, donate, or learn more, we'd love to hear from you. Reach out to us or visit our office on Kalidasa Road.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-form">
+                        <form action="https://formspree.io/f/YOUR_UNIQUE_ID" method="POST">
+                            <div class="form-group">
+                                <label for="purpose">Purpose of Inquiry</label>
+                                <select id="purpose" name="purpose" required>
+                                    <option value="" disabled selected>Please select a reason...</option>
+                                    <option value="Membership">Membership Inquiry</option>
+                                    <option value="Donation">Donation & Sponsorship</option>
+                                    <option value="Volunteer">Volunteer Opportunities</option>
+                                    <option value="Project Info">Project Information</option>
+                                    <option value="General">General Question</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input id="name" name="name" type="text" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+                            </div>
+                            <button class="btn primary" type="submit">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Chapter Office</h3>
+                        <p>
+                            <strong>Lions International District 317A</strong><br>
+                            2950, Kalidasa Rd,<br>
+                            Vani Vilas Mohalla, Mysuru,<br>
+                            Karnataka 570002
+                        </p>
+                        <p>📧 <a href="mailto:info@lions317g.com">info@lions317g.com</a></p>
+                        <p>🌐 <a href="http://lions317g.com" target="_blank" rel="noopener">lions317g.com</a></p>
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3897.668037380961!2d76.6223590757917!3d12.33878482869408!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf70613b555555%3A0xc3042e612930a08a!2sLions%20International%20District%20317A!5e0!3m2!1sen!2sin!4v1724131154583!5m2!1sen!2sin" 
+                                width="100%" 
+                                height="250" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <div id="team-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Our Dedicated Committee</h2>
+            <p>A big thank you to all our committee members for their tireless efforts!</p>
+            <p><strong>Lion John Doe:</strong> Membership Chair</p>
+            <p><strong>Lion Jane Smith:</strong> Project Coordinator</p>
+        </div>
+    </div>
+    
+    <script>
+    // --- DARK MODE ---
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+    });
+
+    // --- DONATE BUTTON -> CONTACT FORM ---
+    document.querySelectorAll('.donate-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const projectName = button.getAttribute('data-project');
+            const purposeSelect = document.getElementById('purpose');
+            const messageText = document.getElementById('message');
+            if (purposeSelect && messageText) {
+                purposeSelect.value = 'Donation';
+                messageText.value = `I would like to donate towards the "${projectName}". Please provide me with the details.`;
+                window.location.href = '#contact';
+            }
+        });
+    });
+
+    // --- MEET THE TEAM MODAL ---
+    const teamModal = document.getElementById('team-modal');
+    if (teamModal) {
+        document.getElementById('meet-team-btn').addEventListener('click', () => teamModal.style.display = 'flex');
+        teamModal.querySelector('.close-btn').addEventListener('click', () => teamModal.style.display = 'none');
+    }
+
+    // --- DYNAMIC TEAM BUTTON STYLING (from claude.html) ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const teamModal = document.getElementById('team-modal');
+        const leadersGrid = document.querySelector('.leaders-grid');
+        const teamCtaContainer = document.querySelector('.team-cta');
+        const meetTeamBtn = document.getElementById('meet-team-btn');
+
+        if (teamModal && leadersGrid && teamCtaContainer) {
+            // Close button is already wired above in gpt.html; keep behavior consistent
+            const leaders = leadersGrid.querySelectorAll('.leader-card');
+            const columns = window.getComputedStyle(leadersGrid).gridTemplateColumns.split(' ').length;
+
+            if (leaders.length % columns !== 0 || columns === 1) {
+                const ctaCard = document.createElement('div');
+                ctaCard.className = 'leader-card team-cta-card';
+                ctaCard.innerHTML = `
+                    <h4>Meet the Full Team</h4>
+                    <p class="role">and Committee Members</p>
+                    <div class="leader-contact">
+                        <button class="btn secondary" style="width: 100%;"><i class="fa-solid fa-users"></i>&nbsp; View All</button>
+                    </div>`;
+                ctaCard.addEventListener('click', () => teamModal.style.display = 'flex');
+                leadersGrid.appendChild(ctaCard);
+                teamCtaContainer.style.display = 'none';
+            } else {
+                if (meetTeamBtn) meetTeamBtn.addEventListener('click', () => teamModal.style.display = 'flex');
+            }
+        }
+    });
+
+    // --- GALLERY CAROUSEL LOGIC ---
+    const wrapper = document.querySelector('.gallery-wrapper');
+    const slides = Array.from(document.querySelectorAll('.gallery-slide'));
+    const nextBtn = document.querySelector('.gallery-btn.next');
+    const prevBtn = document.querySelector('.gallery-btn.prev');
+    let currentIndex = 0;
+    let autoPlayInterval;
+
+    function updateGallery() {
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+            wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+        } else {
+            // Desktop "Spotlight" logic
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+            });
+            slides[currentIndex].classList.add('active');
+            const offset = (slides.length / 2 - currentIndex) * 150; // Adjust 150 for spacing
+            wrapper.style.transform = `translateX(${offset}px)`;
+        }
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay(); // Prevent multiple intervals
+        autoPlayInterval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateGallery();
+        }, 2000); // Change image every 4 seconds
+    }
+
+    function stopAutoPlay() {
+        clearInterval(autoPlayInterval);
+    }
+    
+    if(nextBtn && prevBtn) {
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateGallery();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateGallery();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+    }
+
+    // Swipe functionality for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    wrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoPlay();
+    });
+    wrapper.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchEndX < touchStartX) { // Swiped left
+            currentIndex = (currentIndex + 1) % slides.length;
+        }
+        if (touchEndX > touchStartX) { // Swiped right
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        }
+        updateGallery();
+        startAutoPlay(); // Restart autoplay
+    });
+
+    // Initial setup
+    window.addEventListener('resize', updateGallery);
+    updateGallery();
+    if (window.innerWidth <= 768) startAutoPlay();
+    
+    // --- REVEAL ON SCROLL ANIMATION ---
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
